@@ -1,0 +1,65 @@
+# Contract: Checkout
+# Derived from requirements/checkout.md by the /ai-requirements-to-contract pipeline, reviewed by a human.
+
+id: CHK
+title: Checkout
+source: requirements/checkout.md
+
+states:
+  - cart
+  - information
+  - overview
+  - complete
+  - inventory
+
+transitions:
+  - id: CHK-T01
+    rule: 1
+    from: cart
+    action: click Checkout
+    to: information
+  - id: CHK-T02
+    rule: 3
+    from: information
+    action: click Cancel
+    to: cart
+    expect: cart unchanged
+  - id: CHK-T03
+    rule: 4
+    from: overview
+    action: click Cancel
+    to: inventory
+    expect: cart unchanged
+  - id: CHK-T04
+    rule: 6
+    from: overview
+    action: click Finish
+    to: complete
+    expect: confirmation shown, cart empty
+
+# Auto-block boundaries: input that must stop the flow on the current step.
+boundaries:
+  - id: CHK-B01
+    rule: 2
+    emptyField: firstName
+    error: First Name is required
+  - id: CHK-B02
+    rule: 2
+    emptyField: lastName
+    error: Last Name is required
+  - id: CHK-B03
+    rule: 2
+    emptyField: postalCode
+    error: Postal Code is required
+
+# Worked examples: expected numbers come from src/domain, never typed into tests.
+examples:
+  - id: CHK-E01
+    rule: 5
+    basket: [backpack]
+  - id: CHK-E02
+    rule: 5
+    basket: [backpack, onesie]
+  - id: CHK-E03
+    rule: 5
+    basket: [backpack, bikeLight, boltTShirt, onesie]
