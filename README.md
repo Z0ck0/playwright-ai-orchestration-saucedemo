@@ -67,7 +67,7 @@ The pipeline steps live once, in `pipelines/`. Claude Code (`.claude/commands/`)
 ## Run it
 
 ```bash
-npm ci
+npm install
 npx playwright install
 npm run gate:1                 # coverage gate, no browser needed
 npx playwright test            # 34 tests, Chromium + Firefox
