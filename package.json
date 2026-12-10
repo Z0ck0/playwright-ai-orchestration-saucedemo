@@ -1,0 +1,20 @@
+{
+  "name": "playwright-ai-orchestration-saucedemo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gated AI test-authoring pipeline for saucedemo.com: requirements -> contracts -> tests, with a deterministic coverage gate",
+  "author": "Zoran Dimitrievski",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "gate:1": "tsx scripts/gate1-contract-coverage.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "yaml": "^2.9.1"
+  }
+}
