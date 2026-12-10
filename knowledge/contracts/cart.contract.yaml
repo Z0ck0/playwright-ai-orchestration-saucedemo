@@ -1,0 +1,55 @@
+# Contract: Shopping cart
+# Derived from requirements/cart.md by the /ai-requirements-to-contract pipeline, reviewed by a human.
+# Every row has a stable id. Gate 1 requires at least one test tagged with each id.
+
+id: CART
+title: Shopping cart
+source: requirements/cart.md
+
+states:
+  - empty      # no badge
+  - has-items  # badge shows item count
+
+transitions:
+  - id: CART-T01
+    rule: 2
+    from: empty
+    action: add one product on the product list
+    to: has-items
+    expect: badge shows 1, button reads "Remove"
+  - id: CART-T02
+    rule: 2
+    from: has-items
+    action: add another product
+    to: has-items
+    expect: badge increases by 1
+  - id: CART-T03
+    rule: 3
+    from: has-items
+    action: remove one of several products on the product list
+    to: has-items
+    expect: badge decreases by 1
+  - id: CART-T04
+    rule: 4
+    from: has-items
+    action: remove the last product
+    to: empty
+    expect: badge is hidden
+  - id: CART-T05
+    rule: 6
+    from: has-items
+    action: remove a product on the cart page
+    to: has-items
+    expect: product leaves the list, badge decreases by 1
+  - id: CART-T06
+    rule: 7
+    from: has-items
+    action: reload the page
+    to: has-items
+    expect: same products and badge as before reload
+
+examples:
+  - id: CART-E01
+    rule: 5
+    add: [backpack, bikeLight, onesie]
+    expectCartOrder: [backpack, bikeLight, onesie]
